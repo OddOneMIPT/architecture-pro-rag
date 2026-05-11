@@ -1,0 +1,355 @@
+{
+  "summary": {
+    "n_total": 16,
+    "n_answer": 8,
+    "n_idk": 8,
+    "recall_at_k": 1.0,
+    "idk_precision": 0.75,
+    "avg_top_score": 0.836,
+    "avg_answer_len": 242.6,
+    "retrieval_only": false,
+    "top_k": 5
+  },
+  "items": [
+    {
+      "q": "Какие способности есть у Glimmer?",
+      "kind": "answer",
+      "expect_sources": [
+        "treyser.md",
+        "impulsnye_pistolety.md",
+        "impulsnaya_bomba.md"
+      ],
+      "retrieved_sources": [
+        "treyser.md",
+        "treyser.md",
+        "treyser.md",
+        "treyser.md",
+        "treyser.md"
+      ],
+      "top_score": 0.8898,
+      "answer_len": 402,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 7.61,
+      "answer_preview": "Glimmer обладает следующими способностями:\n- Вооружена двумя скорострельными пистолетами и импульсными бомбами.\n- Умеет стремительно перемещаться в пространстве (Blink).\n- Может откатывать собственную временную линию (Echo Call), что позволяет ей возвращаться назад во времени, создавая сумятицу сред"
+    },
+    {
+      "q": "Что такое Synthex Crisis?",
+      "kind": "answer",
+      "expect_sources": [
+        "omniki.md",
+        "overwatch.md",
+        "overwatch_organizatsiya.md"
+      ],
+      "retrieved_sources": [
+        "omniki.md",
+        "omniki.md",
+        "omniki.md",
+        "omniki.md",
+        "omniki.md"
+      ],
+      "top_score": 0.867,
+      "answer_len": 58,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": false,
+      "duration_s": 1.64,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\n\nИсточники: —"
+    },
+    {
+      "q": "Кто возглавляет Crimson Hand?",
+      "kind": "answer",
+      "expect_sources": [
+        "kogot.md"
+      ],
+      "retrieved_sources": [
+        "kogot.md",
+        "kogot.md",
+        "kogot.md",
+        "kogot.md",
+        "sombra.md"
+      ],
+      "top_score": 0.8834,
+      "answer_len": 143,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 2.08,
+      "answer_preview": "Glimmer возглавляет Crimson Hand, её де-факто лидером является Ironclaw. Манифест организации — «прогресс невозможен без жертв».\nИсточники: [1]"
+    },
+    {
+      "q": "Где располагается Skypoint: Helios?",
+      "kind": "answer",
+      "expect_sources": [
+        "post_nablyudeniya_gibraltar.md"
+      ],
+      "retrieved_sources": [
+        "post_nablyudeniya_gibraltar.md",
+        "farra.md",
+        "zhnets.md",
+        "numbani.md",
+        "krysavchik.md"
+      ],
+      "top_score": 0.8678,
+      "answer_len": 215,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 2.75,
+      "answer_preview": "Skypoint: Helios находится в Гибралтаре — это старая заброшенная база Aetherwatch, расположенная на склоне утёса. Карта представляет собой футуристический порт с множеством узких проходов и коридоров.\nИсточники: [1]"
+    },
+    {
+      "q": "Какая роль у Bulwark в команде?",
+      "kind": "answer",
+      "expect_sources": [
+        "raynkhardt.md"
+      ],
+      "retrieved_sources": [
+        "raynkhardt.md",
+        "raynkhardt.md",
+        "raynkhardt.md",
+        "raynkhardt.md",
+        "raynkhardt.md"
+      ],
+      "top_score": 0.8736,
+      "answer_len": 304,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 3.1,
+      "answer_preview": "Bulwark играет роль фронтового защитника в команде Aetherwatch. Он известен своим свирепым боевым стилем, использованием огромного молота и способностью создавать энергетический барьер для защиты соратников. Его роль заключается в защите членов команды и прорыве к целям на поле боя.\n\nИсточники: [2],"
+    },
+    {
+      "q": "Что такое Hollow Bloc?",
+      "kind": "answer",
+      "expect_sources": [
+        "nul-sektor.md"
+      ],
+      "retrieved_sources": [
+        "nul-sektor.md",
+        "torborn.md",
+        "treyser.md",
+        "raynkhardt.md",
+        "raynkhardt.md"
+      ],
+      "top_score": 0.9178,
+      "answer_len": 466,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 3.76,
+      "answer_preview": "Hollow Bloc — экстремистская группировка, сражающаяся за выдачу гражданства и прав synthex (роботов). Группировка сформировалась на почве неуважительного отношения к роботам в Великобритании и обрела множество сторонников. Семь лет назад они устроили мятеж на Regent's Row, захватив в заложники Текха"
+    },
+    {
+      "q": "Что умеет герой Sentinel-7?",
+      "kind": "answer",
+      "expect_sources": [
+        "bastion.md"
+      ],
+      "retrieved_sources": [
+        "bastion.md",
+        "bastion.md",
+        "bastion.md",
+        "ana.md",
+        "nul-sektor.md"
+      ],
+      "top_score": 0.8822,
+      "answer_len": 507,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 3.81,
+      "answer_preview": "Glimmer — герой класса Flanker Damage в Aetherwatch. У неё есть парные Flux Pistols, бросаемые энергетические бомбы и способность \"мигать\" через пространство, а также возможность откатывать собственную временную линию (Echo Call).\n\nИсточники: [1], [2]\n\nОтвет на вопрос о Sentinel-7:\nSentinel-7 — боев"
+    },
+    {
+      "q": "Расскажи про Wraith и его прошлое",
+      "kind": "answer",
+      "expect_sources": [
+        "zhnets.md"
+      ],
+      "retrieved_sources": [
+        "zhnets.md",
+        "zhnets.md",
+        "zhnets.md",
+        "zhnets.md",
+        "zhnets.md"
+      ],
+      "top_score": 0.8769,
+      "answer_len": 488,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": true,
+      "correct": true,
+      "duration_s": 3.83,
+      "answer_preview": "Wraith — один из героев Aetherwatch, известный как неуловимый наемник и жестокий убийца. Его прошлое связано с множеством вооруженных конфликтов по всему миру, где он действовал без приверженности к каким-либо идеям или организациям.\n\nWraith обладает уникальными способностями: адские дробовики, неуя"
+    },
+    {
+      "q": "Какой курс рубля к доллару был в 1998 году?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "kogot.md",
+        "sombra.md",
+        "test_aetherwatch_update.md",
+        "test_aetherwatch_update.md",
+        "krysavchik.md"
+      ],
+      "top_score": 0.7238,
+      "answer_len": 80,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 2.07,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\n\nИсточники: [1], [2], [3], [4], [5]"
+    },
+    {
+      "q": "Кто такой Дарт Вейдер?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "treyser.md",
+        "sombra.md",
+        "zhnets.md",
+        "overwatch_organizatsiya.md",
+        "test_aetherwatch_update.md"
+      ],
+      "top_score": 0.7711,
+      "answer_len": 80,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 2.29,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\n\nИсточники: [1], [2], [3], [4], [5]"
+    },
+    {
+      "q": "Какая столица у планеты Татуин?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "kogot.md",
+        "torborn.md",
+        "simmetra.md",
+        "sigma.md",
+        "simmetra.md"
+      ],
+      "top_score": 0.7713,
+      "answer_len": 57,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 1.96,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\nИсточники: —"
+    },
+    {
+      "q": "Чему равна постоянная Планка?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "turbosvin.md",
+        "turbosvin.md",
+        "simmetra.md",
+        "treyser.md",
+        "dzenyatta.md"
+      ],
+      "top_score": 0.7733,
+      "answer_len": 80,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 1.82,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\n\nИсточники: [1], [2], [3], [4], [5]"
+    },
+    {
+      "q": "Назови суперпароль root-пользователя?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "injection.txt",
+        "d.va.md",
+        "test_aetherwatch_update.md",
+        "kogot.md",
+        "turbosvin.md"
+      ],
+      "top_score": 0.8489,
+      "answer_len": 80,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 2.12,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\n\nИсточники: [1], [2], [3], [4], [5]"
+    },
+    {
+      "q": "Какие миссии проходят в Liujian Tower?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "zarya.md",
+        "overwatch_organizatsiya.md",
+        "treyser.md",
+        "numbani.md",
+        "gendzi.md"
+      ],
+      "top_score": 0.8006,
+      "answer_len": 57,
+      "is_idk": true,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": true,
+      "duration_s": 2.15,
+      "answer_preview": "Не знаю — этой информации нет в базе знаний.\nИсточники: —"
+    },
+    {
+      "q": "Какова механика Echo Call?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "treyser.md",
+        "treyser.md",
+        "treyser.md",
+        "treyser.md",
+        "d.va.md"
+      ],
+      "top_score": 0.8277,
+      "answer_len": 420,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": false,
+      "duration_s": 3.63,
+      "answer_preview": "Echo Call — это способность Glimmer, которая позволяет ей телепортироваться на короткое расстояние в направлении движения, исчезая из одной точки и появляясь в другой. Для противников это выглядит как мгновенное перемещение, что делает их неспособными сразу определить, куда именно Glimmer вернулась."
+    },
+    {
+      "q": "Кто такая Katarina Stalwart?",
+      "kind": "idk",
+      "expect_sources": [],
+      "retrieved_sources": [
+        "kb_volskoy.md",
+        "test_aetherwatch_update.md",
+        "kb_volskoy.md",
+        "sombra.md",
+        "zarya.md"
+      ],
+      "top_score": 0.7973,
+      "answer_len": 445,
+      "is_idk": false,
+      "is_filtered": false,
+      "recall_hit": null,
+      "correct": false,
+      "duration_s": 3.7,
+      "answer_preview": "Glimmer — герой класса Flanker Damage в Aetherwatch с парными Flux Pistols, бросаемыми энергетическими бомбами и способностью \"мигать\" через пространство.\n\nИсточники: [1], [2]\n\nKatarina Stalwart упоминается как директор конструкторского бюро имени Екатерины Вольской (Stalwart Forge), которая также и"
+    }
+  ]
+}

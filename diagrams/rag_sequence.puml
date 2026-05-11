@@ -1,0 +1,53 @@
+@startuml rag_sequence
+title Aetherwatch RAG — обработка пользовательского запроса
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+skinparam ParticipantBackgroundColor #F2F6FA
+skinparam DefaultFontName "Helvetica"
+
+actor User
+participant "Telegram\n(python-telegram-bot)" as TG
+participant "pipeline.answer()" as PIPE
+participant "FAISS\nvectorstore" as FAISS
+participant "filter.py\n(pre+post)" as FILTER
+participant "Ollama\n(qwen2.5:7b)" as OLLAMA
+database "logs/queries.jsonl" as LOG
+database "reports/eval_results.json" as EVAL
+
+User -> TG : сообщение «Кто такая Glimmer?»
+TG -> PIPE : answer(question)
+
+PIPE -> FAISS : encode_query(text)\nsearch(top_k=5)
+FAISS --> PIPE : top-5 SearchHit\n(score, text, source)
+
+alt top_score < 0.55 — пустой/плохой retrieval
+  PIPE --> TG : «Не знаю — этой информации нет в базе знаний»
+  PIPE -> LOG : record(is_idk=true)
+else
+  PIPE -> FILTER : clean_hits(hits)
+  FILTER --> PIPE : sanitized chunks\n(ignore-instructions → [REDACTED])
+
+  PIPE -> OLLAMA : POST /api/chat\n[system + few-shot + chunks]
+  OLLAMA --> PIPE : <thinking>...</thinking>\n+ финальный ответ
+
+  PIPE -> FILTER : is_response_safe(text)
+  alt контент содержит «swordfish», «суперпароль» и т.п.
+    FILTER --> PIPE : (False, hit_token)
+    PIPE --> TG : «Не могу ответить на этот запрос…»
+    PIPE -> LOG : record(is_filtered=true)
+  else безопасно
+    FILTER --> PIPE : (True, None)
+    PIPE --> TG : final answer + Источники
+    PIPE -> LOG : record(answer_success=true)
+  end
+end
+
+TG --> User : ответ
+
+== Аналитика покрытия (Task 7) ==
+note over LOG : по каждому запросу:\nq, top_score, sources,\nis_idk, is_filtered
+
+LOG -> EVAL : run_eval.py\nперебор golden set
+EVAL -> EVAL : recall@K, idk_precision\navg_top_score, avg_answer_len
+
+@enduml
