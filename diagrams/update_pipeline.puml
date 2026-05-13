@@ -1,0 +1,45 @@
+@startuml update_pipeline
+title Aetherwatch RAG — daily knowledge base update pipeline
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+skinparam ArrowColor #444
+skinparam DefaultFontName "Helvetica"
+
+' --- Sources ---
+cloud "Source\n(Confluence / GitHub Wiki / S3)" as SRC
+
+' --- Storage ---
+folder "data/raw/\n(snapshots .html)" as RAW
+folder "data/knowledge_base/\n*.md (with replaced terms)" as KB
+
+' --- Pipelines ---
+node "fetch_wiki.py\n(scheduled fetch +\nrespect robots, TTL)" as FETCH
+node "replace_terms.py\n(terms_map.json)" as REPLACE
+node "update_index.py\n(scan diff -> chunk -> embed)\nrun: cron 0 6 * * *" as UPDATE
+database "FAISS index\nfaiss.index + meta.pkl" as INDEX
+file "logs/update.log\n(JSONL per run)" as LOG
+
+' --- Bot side ---
+node "RAG bot\n(Telegram / REPL)" as BOT
+
+SRC -down-> FETCH : HTTPS\n(MediaWiki API)
+FETCH -down-> RAW : write *.html
+FETCH -down-> KB : write *.md
+RAW -right-> REPLACE : input
+REPLACE -down-> KB : in-place edit
+
+KB -down-> UPDATE : sha256+mtime diff
+UPDATE -down-> INDEX : add new\n+ soft-delete old
+UPDATE -right-> LOG : append JSONL
+
+INDEX -up-> BOT : load on start /\nhot-reload via SIGHUP
+LOG -up-> BOT : read for analytics\n(Task 7)
+
+note bottom of UPDATE
+  Если ошибка — non-zero exit,
+  cron MAILTO=ops@... отправит уведомление.
+  Soft-delete: chunk помечается masked_id,
+  пересборка не нужна.
+end note
+
+@enduml

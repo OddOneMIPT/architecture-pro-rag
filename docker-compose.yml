@@ -1,0 +1,33 @@
+services:
+  bot:
+    build: .
+    container_name: aetherwatch-bot
+    env_file: .env
+    environment:
+      # На Mac/Linux используем bridge к хосту, где работает Ollama.
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+    volumes:
+      - ./data:/app/data
+      - ./index:/app/index
+      - ./logs:/app/logs
+    extra_hosts:
+      # host.docker.internal -> хост-машина (для Linux).
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Опциональный сервис обновления индекса. Запускается из cron на хосте:
+  # docker compose run --rm updater
+  updater:
+    build: .
+    container_name: aetherwatch-updater
+    env_file: .env
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+    volumes:
+      - ./data:/app/data
+      - ./index:/app/index
+      - ./logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles: ["update"]
+    command: ["python", "scripts/update_index.py"]
